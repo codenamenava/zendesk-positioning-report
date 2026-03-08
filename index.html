@@ -1,0 +1,1488 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Zendesk Resolution Platform — Market Positioning Report</title>
+  <script>
+    (function() {
+      var CORRECT = "saravera";
+      var SESSION_KEY = "zd_report_auth";
+      function hashStr(s) {
+        var h = 0;
+        for (var i = 0; i < s.length; i++) { h = (Math.imul(31, h) + s.charCodeAt(i)) | 0; }
+        return h.toString(36);
+      }
+      var stored = sessionStorage.getItem(SESSION_KEY);
+      if (stored === hashStr(CORRECT)) return;
+      document.addEventListener("DOMContentLoaded", function() {
+        var overlay = document.getElementById("pw-overlay");
+        var input = document.getElementById("pw-input");
+        var btn = document.getElementById("pw-btn");
+        var err = document.getElementById("pw-err");
+        overlay.style.display = "flex";
+        document.body.style.overflow = "hidden";
+        function attempt() {
+          if (input.value === CORRECT) {
+            sessionStorage.setItem(SESSION_KEY, hashStr(CORRECT));
+            overlay.style.opacity = "0";
+            overlay.style.transition = "opacity 0.4s";
+            setTimeout(function() {
+              overlay.style.display = "none";
+              document.body.style.overflow = "";
+            }, 400);
+          } else {
+            err.style.display = "block";
+            input.value = "";
+            input.focus();
+            input.style.borderColor = "#ef4444";
+            setTimeout(function() { input.style.borderColor = ""; err.style.display = "none"; }, 2000);
+          }
+        }
+        btn.addEventListener("click", attempt);
+        input.addEventListener("keydown", function(e) { if (e.key === "Enter") attempt(); });
+        input.focus();
+      });
+    })();
+  </script>
+  <style>
+    :root {
+      --zd-green: #03363d;
+      --zd-teal: #17494d;
+      --zd-gold: #f3c84a;
+      --zd-accent: #00b8a3;
+      --zd-light: #f3f4f6;
+      --zd-white: #ffffff;
+      --zd-text: #1f2937;
+      --zd-muted: #6b7280;
+      --zd-red: #ef4444;
+      --zd-orange: #f97316;
+      --zd-blue: #3b82f6;
+      --shadow: 0 4px 24px rgba(0,0,0,0.08);
+      --radius: 12px;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background: var(--zd-light);
+      color: var(--zd-text);
+      line-height: 1.6;
+    }
+
+    /* NAV */
+    nav {
+      background: var(--zd-green);
+      padding: 16px 40px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      box-shadow: 0 2px 12px rgba(0,0,0,0.2);
+    }
+    .nav-logo { color: white; font-size: 20px; font-weight: 700; letter-spacing: -0.5px; }
+    .nav-logo span { color: var(--zd-gold); }
+    .nav-links { display: flex; gap: 24px; }
+    .nav-links a {
+      color: rgba(255,255,255,0.75);
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: 500;
+      transition: color 0.2s;
+    }
+    .nav-links a:hover { color: white; }
+
+    /* SECTIONS */
+    section { padding: 80px 40px; max-width: 1200px; margin: 0 auto; }
+    section.full-bleed { max-width: 100%; padding: 80px 0; }
+
+    /* HERO */
+    .hero {
+      background: linear-gradient(135deg, var(--zd-green) 0%, var(--zd-teal) 60%, #1a5f65 100%);
+      padding: 100px 40px;
+      text-align: center;
+      color: white;
+    }
+    .hero-badge {
+      display: inline-block;
+      background: rgba(243,200,74,0.15);
+      border: 1px solid var(--zd-gold);
+      color: var(--zd-gold);
+      border-radius: 100px;
+      padding: 6px 18px;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      margin-bottom: 24px;
+    }
+    .hero h1 {
+      font-size: clamp(36px, 5vw, 64px);
+      font-weight: 800;
+      line-height: 1.1;
+      max-width: 900px;
+      margin: 0 auto 24px;
+      letter-spacing: -1.5px;
+    }
+    .hero h1 span { color: var(--zd-gold); }
+    .hero p {
+      font-size: 20px;
+      opacity: 0.85;
+      max-width: 680px;
+      margin: 0 auto 40px;
+    }
+    .hero-meta {
+      display: flex;
+      gap: 32px;
+      justify-content: center;
+      flex-wrap: wrap;
+      margin-top: 48px;
+    }
+    .hero-stat {
+      background: rgba(255,255,255,0.08);
+      border: 1px solid rgba(255,255,255,0.12);
+      border-radius: 12px;
+      padding: 20px 28px;
+      text-align: center;
+    }
+    .hero-stat strong { display: block; font-size: 32px; font-weight: 800; color: var(--zd-gold); }
+    .hero-stat span { font-size: 13px; opacity: 0.7; }
+
+    /* SECTION HEADERS */
+    .section-label {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--zd-accent);
+      margin-bottom: 12px;
+    }
+    h2 {
+      font-size: clamp(28px, 3vw, 42px);
+      font-weight: 800;
+      letter-spacing: -1px;
+      line-height: 1.2;
+      margin-bottom: 16px;
+    }
+    .section-desc {
+      font-size: 17px;
+      color: var(--zd-muted);
+      max-width: 600px;
+      margin-bottom: 48px;
+    }
+
+    /* TABS */
+    .tabs {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 32px;
+      flex-wrap: wrap;
+    }
+    .tab-btn {
+      padding: 10px 20px;
+      border: 2px solid #e5e7eb;
+      background: white;
+      border-radius: 100px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s;
+      color: var(--zd-muted);
+    }
+    .tab-btn.active {
+      background: var(--zd-green);
+      border-color: var(--zd-green);
+      color: white;
+    }
+    .tab-btn:hover:not(.active) { border-color: var(--zd-accent); color: var(--zd-accent); }
+    .tab-content { display: none; animation: fadeIn 0.3s ease; }
+    .tab-content.active { display: block; }
+
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+
+    /* COMPETITOR CARDS */
+    .competitor-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+      gap: 24px;
+      margin-top: 8px;
+    }
+    .competitor-card {
+      background: white;
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      overflow: hidden;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+    .competitor-card:hover { transform: translateY(-3px); box-shadow: 0 8px 32px rgba(0,0,0,0.12); }
+    .card-header {
+      padding: 20px 24px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid #f3f4f6;
+    }
+    .card-name { font-size: 18px; font-weight: 700; }
+    .card-type {
+      font-size: 11px;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 100px;
+      letter-spacing: 0.5px;
+    }
+    .type-legacy { background: #fef3c7; color: #92400e; }
+    .type-cx { background: #dbeafe; color: #1e40af; }
+    .type-itsm { background: #f3e8ff; color: #6b21a8; }
+    .type-ai { background: #dcfce7; color: #166534; }
+    .card-body { padding: 20px 24px; }
+    .weakness-list { list-style: none; margin-bottom: 16px; }
+    .weakness-list li {
+      padding: 6px 0;
+      font-size: 14px;
+      color: var(--zd-text);
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+    }
+    .weakness-list li::before {
+      content: "✗";
+      color: var(--zd-red);
+      font-weight: 700;
+      flex-shrink: 0;
+      margin-top: 1px;
+    }
+    .switch-reason {
+      background: linear-gradient(135deg, #f0fdf4, #dcfce7);
+      border: 1px solid #bbf7d0;
+      border-radius: 8px;
+      padding: 14px 16px;
+      font-size: 13px;
+      color: #166534;
+    }
+    .switch-reason strong { display: block; margin-bottom: 4px; font-size: 12px; letter-spacing: 0.5px; text-transform: uppercase; }
+
+    /* POSITIONING MESSAGES */
+    .message-hero {
+      background: linear-gradient(135deg, var(--zd-green), var(--zd-teal));
+      border-radius: 20px;
+      padding: 56px 64px;
+      color: white;
+      text-align: center;
+      margin-bottom: 48px;
+      position: relative;
+      overflow: hidden;
+    }
+    .message-hero::before {
+      content: "";
+      position: absolute;
+      top: -80px; right: -80px;
+      width: 300px; height: 300px;
+      background: rgba(243,200,74,0.08);
+      border-radius: 50%;
+    }
+    .message-hero .tagline {
+      font-size: clamp(24px, 3vw, 38px);
+      font-weight: 800;
+      letter-spacing: -1px;
+      line-height: 1.2;
+      margin-bottom: 20px;
+    }
+    .message-hero .tagline span { color: var(--zd-gold); }
+    .message-hero .sub {
+      font-size: 18px;
+      opacity: 0.8;
+      max-width: 620px;
+      margin: 0 auto 32px;
+    }
+    .proof-points {
+      display: flex;
+      gap: 24px;
+      justify-content: center;
+      flex-wrap: wrap;
+      margin-top: 32px;
+    }
+    .proof-point {
+      background: rgba(255,255,255,0.1);
+      border: 1px solid rgba(255,255,255,0.15);
+      border-radius: 10px;
+      padding: 16px 20px;
+      text-align: left;
+      min-width: 160px;
+    }
+    .proof-point strong { display: block; font-size: 28px; font-weight: 800; color: var(--zd-gold); }
+    .proof-point span { font-size: 12px; opacity: 0.7; }
+
+    /* AUDIENCE CARDS */
+    .audience-tabs {
+      display: flex;
+      gap: 0;
+      margin-bottom: 0;
+      border-radius: 12px 12px 0 0;
+      overflow: hidden;
+      border: 2px solid #e5e7eb;
+      border-bottom: none;
+    }
+    .aud-tab {
+      flex: 1;
+      padding: 16px 24px;
+      background: #f9fafb;
+      border: none;
+      cursor: pointer;
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--zd-muted);
+      transition: all 0.2s;
+      border-right: 1px solid #e5e7eb;
+      text-align: center;
+    }
+    .aud-tab:last-child { border-right: none; }
+    .aud-tab.active { background: white; color: var(--zd-green); }
+    .aud-tab .icon { font-size: 20px; display: block; margin-bottom: 4px; }
+
+    .audience-panel {
+      display: none;
+      background: white;
+      border: 2px solid #e5e7eb;
+      border-radius: 0 0 12px 12px;
+      padding: 40px;
+      animation: fadeIn 0.3s ease;
+    }
+    .audience-panel.active { display: block; }
+
+    .aud-header {
+      display: flex;
+      align-items: flex-start;
+      gap: 20px;
+      margin-bottom: 32px;
+      padding-bottom: 32px;
+      border-bottom: 1px solid #f3f4f6;
+    }
+    .aud-icon {
+      width: 64px;
+      height: 64px;
+      border-radius: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 28px;
+      flex-shrink: 0;
+    }
+    .aud-icon.it { background: #eff6ff; }
+    .aud-icon.cc { background: #fdf4ff; }
+    .aud-icon.cs { background: #f0fdf4; }
+
+    .aud-headline { font-size: 26px; font-weight: 800; letter-spacing: -0.5px; line-height: 1.2; margin-bottom: 8px; }
+    .aud-subhead { font-size: 16px; color: var(--zd-muted); }
+
+    .aud-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin-bottom: 32px; }
+    @media (max-width: 700px) { .aud-grid { grid-template-columns: 1fr; } }
+
+    .aud-box {
+      border-radius: 10px;
+      padding: 20px 22px;
+    }
+    .aud-box.pain { background: #fff7f7; border: 1px solid #fecaca; }
+    .aud-box.win { background: #f0fdf4; border: 1px solid #bbf7d0; }
+    .aud-box.proof { background: #eff6ff; border: 1px solid #bfdbfe; grid-column: 1 / -1; }
+
+    .aud-box h4 {
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      margin-bottom: 12px;
+    }
+    .aud-box.pain h4 { color: #dc2626; }
+    .aud-box.win h4 { color: #16a34a; }
+    .aud-box.proof h4 { color: #1d4ed8; }
+
+    .bullet-list { list-style: none; }
+    .bullet-list li {
+      font-size: 14px;
+      padding: 5px 0;
+      display: flex;
+      gap: 8px;
+      align-items: flex-start;
+    }
+    .bullet-list.pain li::before { content: "→"; color: #dc2626; font-weight: 700; flex-shrink: 0; }
+    .bullet-list.win li::before { content: "✓"; color: #16a34a; font-weight: 700; flex-shrink: 0; }
+    .bullet-list.proof li::before { content: "★"; color: #1d4ed8; font-weight: 700; flex-shrink: 0; }
+
+    .aud-cta {
+      background: var(--zd-green);
+      color: white;
+      border-radius: 10px;
+      padding: 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    .aud-cta p { font-size: 15px; font-weight: 600; opacity: 0.9; margin-bottom: 4px; }
+    .aud-cta small { font-size: 13px; opacity: 0.6; }
+    .cta-btn {
+      background: var(--zd-gold);
+      color: var(--zd-green);
+      border: none;
+      border-radius: 8px;
+      padding: 12px 24px;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.2s;
+      flex-shrink: 0;
+    }
+    .cta-btn:hover { transform: scale(1.03); box-shadow: 0 4px 12px rgba(0,0,0,0.15); }
+
+    /* BATTLE CARDS */
+    .battle-card {
+      background: white;
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      overflow: hidden;
+      margin-bottom: 16px;
+    }
+    .battle-header {
+      padding: 20px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      cursor: pointer;
+      user-select: none;
+      border-bottom: 1px solid transparent;
+      transition: background 0.2s;
+    }
+    .battle-header:hover { background: #f9fafb; }
+    .battle-header.open { border-bottom-color: #e5e7eb; }
+    .battle-title { font-size: 17px; font-weight: 700; }
+    .battle-vs { font-size: 13px; color: var(--zd-muted); margin-top: 2px; }
+    .battle-chevron { transition: transform 0.3s; font-size: 20px; color: var(--zd-muted); }
+    .battle-chevron.open { transform: rotate(180deg); }
+    .battle-body {
+      display: none;
+      padding: 24px;
+      animation: fadeIn 0.25s ease;
+    }
+    .battle-body.open { display: block; }
+    .battle-cols { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+    @media (max-width: 700px) { .battle-cols { grid-template-columns: 1fr; } }
+    .battle-col h5 {
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      margin-bottom: 12px;
+      padding-bottom: 8px;
+      border-bottom: 2px solid;
+    }
+    .battle-col.them h5 { color: #dc2626; border-color: #fecaca; }
+    .battle-col.us h5 { color: #16a34a; border-color: #bbf7d0; }
+    .battle-col ul { list-style: none; }
+    .battle-col ul li { font-size: 13px; padding: 5px 0; color: var(--zd-text); display: flex; gap: 8px; }
+    .battle-col.them ul li::before { content: "−"; color: #dc2626; font-weight: 700; }
+    .battle-col.us ul li::before { content: "+"; color: #16a34a; font-weight: 700; }
+    .battle-hook {
+      margin-top: 20px;
+      background: #fafafa;
+      border-left: 3px solid var(--zd-accent);
+      border-radius: 0 8px 8px 0;
+      padding: 14px 16px;
+    }
+    .battle-hook strong { font-size: 12px; color: var(--zd-accent); letter-spacing: 0.5px; text-transform: uppercase; display: block; margin-bottom: 6px; }
+    .battle-hook p { font-size: 14px; font-style: italic; color: var(--zd-text); }
+
+    /* PLATFORM OVERVIEW */
+    .platform-pillars {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 20px;
+      margin-top: 8px;
+    }
+    .pillar-card {
+      background: white;
+      border-radius: var(--radius);
+      padding: 28px;
+      box-shadow: var(--shadow);
+      border-top: 3px solid var(--zd-accent);
+    }
+    .pillar-icon { font-size: 32px; margin-bottom: 12px; }
+    .pillar-card h3 { font-size: 17px; font-weight: 700; margin-bottom: 8px; }
+    .pillar-card p { font-size: 14px; color: var(--zd-muted); line-height: 1.6; }
+
+    /* TABLE */
+    .comparison-table {
+      width: 100%;
+      border-collapse: collapse;
+      background: white;
+      border-radius: var(--radius);
+      overflow: hidden;
+      box-shadow: var(--shadow);
+    }
+    .comparison-table th {
+      background: var(--zd-green);
+      color: white;
+      padding: 14px 16px;
+      font-size: 13px;
+      font-weight: 600;
+      text-align: left;
+    }
+    .comparison-table th:first-child { border-radius: 12px 0 0 0; }
+    .comparison-table th:last-child { border-radius: 0 12px 0 0; }
+    .comparison-table td {
+      padding: 12px 16px;
+      font-size: 13px;
+      border-bottom: 1px solid #f3f4f6;
+      vertical-align: top;
+    }
+    .comparison-table tr:last-child td { border-bottom: none; }
+    .comparison-table tr:nth-child(even) td { background: #f9fafb; }
+    .check { color: #16a34a; font-weight: 700; }
+    .cross { color: #dc2626; font-weight: 700; }
+    .partial { color: #f59e0b; font-weight: 700; }
+    .highlight-row td { background: rgba(0,184,163,0.06) !important; font-weight: 600; }
+
+    /* NAME VARIANTS */
+    .name-variants {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 16px;
+    }
+    .name-card {
+      background: white;
+      border-radius: 12px;
+      padding: 24px;
+      box-shadow: var(--shadow);
+      border: 2px solid transparent;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .name-card:hover { border-color: var(--zd-accent); }
+    .name-card.recommended { border-color: var(--zd-gold); }
+    .name-card .rec-badge {
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      color: #92400e;
+      background: #fef3c7;
+      padding: 3px 8px;
+      border-radius: 100px;
+      display: inline-block;
+      margin-bottom: 10px;
+    }
+    .name-card h3 { font-size: 20px; font-weight: 800; margin-bottom: 8px; letter-spacing: -0.5px; }
+    .name-card p { font-size: 13px; color: var(--zd-muted); }
+
+    /* FOOTER */
+    footer {
+      background: var(--zd-green);
+      color: rgba(255,255,255,0.7);
+      padding: 48px 40px;
+      text-align: center;
+    }
+    footer p { font-size: 13px; line-height: 1.8; }
+    footer a { color: var(--zd-gold); }
+
+    /* RESPONSIVE */
+    @media (max-width: 768px) {
+      section { padding: 60px 20px; }
+      .hero { padding: 60px 20px; }
+      .message-hero { padding: 40px 24px; }
+      nav { padding: 12px 20px; }
+      .nav-links { gap: 12px; }
+      .audience-tabs { flex-direction: column; }
+      .aud-tab { text-align: left; display: flex; align-items: center; gap: 12px; }
+      .aud-tab .icon { margin-bottom: 0; font-size: 18px; }
+    }
+
+    /* PRINT / Export */
+    .print-note {
+      background: white;
+      border: 1px solid #e5e7eb;
+      border-radius: 8px;
+      padding: 12px 20px;
+      font-size: 13px;
+      color: var(--zd-muted);
+      text-align: center;
+      margin-bottom: 40px;
+    }
+  </style>
+</head>
+<body>
+
+<!-- PASSWORD GATE -->
+<div id="pw-overlay" style="display:none;position:fixed;inset:0;z-index:9999;background:linear-gradient(135deg,#03363d,#17494d);align-items:center;justify-content:center;flex-direction:column;">
+  <div style="background:white;border-radius:16px;padding:48px 40px;max-width:380px;width:90%;text-align:center;box-shadow:0 24px 80px rgba(0,0,0,0.3);">
+    <div style="font-size:40px;margin-bottom:16px;">🔒</div>
+    <div style="font-size:22px;font-weight:800;color:#03363d;margin-bottom:8px;">Protected Report</div>
+    <div style="font-size:14px;color:#6b7280;margin-bottom:28px;">Zendesk Resolution Platform — Market Positioning</div>
+    <input id="pw-input" type="password" placeholder="Enter password" style="width:100%;padding:14px 16px;border:2px solid #e5e7eb;border-radius:10px;font-size:15px;outline:none;margin-bottom:12px;transition:border-color 0.2s;box-sizing:border-box;" />
+    <div id="pw-err" style="display:none;color:#ef4444;font-size:13px;margin-bottom:10px;">Incorrect password. Try again.</div>
+    <button id="pw-btn" style="width:100%;background:#03363d;color:white;border:none;border-radius:10px;padding:14px;font-size:15px;font-weight:700;cursor:pointer;">View Report</button>
+  </div>
+</div>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">Zendesk <span>Resolution Platform</span></div>
+  <div class="nav-links">
+    <a href="#platform">Platform</a>
+    <a href="#competitors">Competitors</a>
+    <a href="#positioning">Positioning</a>
+    <a href="#audiences">Audiences</a>
+    <a href="#battlecards">Battle Cards</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-badge">Market Positioning Report — March 2026</div>
+  <h1>One Platform. Every Resolution. <span>Powered by AI.</span></h1>
+  <p>Strategic positioning research for Zendesk Resolution Platform targeting midsize companies (500–2,000 employees) switching from fragmented service stacks.</p>
+  <div class="hero-meta">
+    <div class="hero-stat"><strong>6</strong><span>Competitors Analyzed</span></div>
+    <div class="hero-stat"><strong>80%+</strong><span>AI Resolution Rate</span></div>
+    <div class="hero-stat"><strong>3</strong><span>Audience Messages</span></div>
+    <div class="hero-stat"><strong>42%</strong><span>Lower TCO vs Salesforce</span></div>
+  </div>
+</div>
+
+<!-- PLATFORM OVERVIEW -->
+<section id="platform">
+  <div class="section-label">What Is It</div>
+  <h2>The Zendesk Resolution Platform</h2>
+  <p class="section-desc">Announced at Zendesk AI Summit (October 2025), the Resolution Platform is an AI-first service suite unifying IT, contact center, and customer support teams under a single intelligent layer.</p>
+
+  <div class="platform-pillars">
+    <div class="pillar-card">
+      <div class="pillar-icon">🤖</div>
+      <h3>Autonomous AI Agents</h3>
+      <p>Resolves 80%+ of interactions without human intervention. Handles email, chat, and voice across 80 languages. Powered by GPT-5 and Model Context Protocol.</p>
+    </div>
+    <div class="pillar-card">
+      <div class="pillar-icon">🧠</div>
+      <h3>AI Copilot</h3>
+      <p>Assists human agents on the remaining 20% with suggested responses, next-best actions, and real-time context — reducing handle time and errors.</p>
+    </div>
+    <div class="pillar-card">
+      <div class="pillar-icon">🔗</div>
+      <h3>Unified Service Layer</h3>
+      <p>One platform for customer support, IT helpdesk, and contact center — eliminating silos, duplicate tooling, and disconnected data.</p>
+    </div>
+    <div class="pillar-card">
+      <div class="pillar-icon">📚</div>
+      <h3>Knowledge Builder</h3>
+      <p>AI generates help articles automatically from historical tickets. Knowledge Connectors pull from external sources, keeping answers always current.</p>
+    </div>
+    <div class="pillar-card">
+      <div class="pillar-icon">⚙️</div>
+      <h3>Low-Code Action Builder</h3>
+      <p>Build custom automations, workflows, and apps with no developer required. Deploy new agent behaviors in hours, not months.</p>
+    </div>
+    <div class="pillar-card">
+      <div class="pillar-icon">💰</div>
+      <h3>Outcome-Based Pricing</h3>
+      <p>Pay only for resolved conversations — starting at $1.50/resolution. Your budget is tied to measurable business outcomes, not seats or usage guesses.</p>
+    </div>
+  </div>
+</section>
+
+<!-- COMPETITOR LANDSCAPE -->
+<section id="competitors">
+  <div class="section-label">Market Landscape</div>
+  <h2>Who You're Up Against</h2>
+  <p class="section-desc">Six competitor profiles — with the critical weaknesses that create your opening.</p>
+
+  <div class="tabs">
+    <button class="tab-btn active" onclick="showTab(this,'all')">All</button>
+    <button class="tab-btn" onclick="showTab(this,'itsm')">ITSM</button>
+    <button class="tab-btn" onclick="showTab(this,'cx')">CX / Support</button>
+    <button class="tab-btn" onclick="showTab(this,'ai')">AI-Native</button>
+  </div>
+
+  <div id="tab-all" class="tab-content active">
+    <div class="competitor-grid">
+
+      <!-- FreshService -->
+      <div class="competitor-card" data-type="itsm">
+        <div class="card-header">
+          <div class="card-name">Freshservice</div>
+          <div class="card-type type-itsm">ITSM</div>
+        </div>
+        <div class="card-body">
+          <ul class="weakness-list">
+            <li>Siloed from customer-facing teams — IT only</li>
+            <li>Shallow knowledge base with poor reporting</li>
+            <li>Limited customization and workflow depth</li>
+            <li>AI bolt-on feels disconnected from core product</li>
+            <li>No native contact center or voice capabilities</li>
+          </ul>
+          <div class="switch-reason">
+            <strong>The Opening</strong>
+            As IT teams grow, FreshService hits a ceiling. When you also need to serve external customers and run a contact center, you're buying a second (and third) tool — and still not getting AI that actually works.
+          </div>
+        </div>
+      </div>
+
+      <!-- Intercom -->
+      <div class="competitor-card" data-type="cx">
+        <div class="card-header">
+          <div class="card-name">Intercom</div>
+          <div class="card-type type-cx">CX / Chat</div>
+        </div>
+        <div class="card-body">
+          <ul class="weakness-list">
+            <li>No native QA, workforce management, or WFM tools</li>
+            <li>Charges for "resolved" AI tickets that weren't actually resolved</li>
+            <li>AI hallucinates — "infers information that isn't true"</li>
+            <li>~450 integrations vs Zendesk's 1,600+</li>
+            <li>No IT/employee service capability whatsoever</li>
+            <li>API limits syncing to last 500 items</li>
+          </ul>
+          <div class="switch-reason">
+            <strong>The Opening</strong>
+            Intercom's Fin AI looks good in demos but fails in operations — no QA, unpredictable billing, and a chatbot that invents answers. Midsize support teams need reliability over slick chat UX.
+          </div>
+        </div>
+      </div>
+
+      <!-- Salesforce Service Cloud -->
+      <div class="competitor-card" data-type="cx">
+        <div class="card-header">
+          <div class="card-name">Salesforce Service Cloud</div>
+          <div class="card-type type-legacy">Enterprise Legacy</div>
+        </div>
+        <div class="card-body">
+          <ul class="weakness-list">
+            <li>Implementations take months to years</li>
+            <li>42% higher total cost of ownership</li>
+            <li>Basic channels (WhatsApp, SMS, chat) are paid add-ons</li>
+            <li>Requires dedicated Salesforce admin expertise</li>
+            <li>AI pricing based on activity, not resolutions — unpredictable</li>
+            <li>71% higher admin costs vs Zendesk</li>
+          </ul>
+          <div class="switch-reason">
+            <strong>The Opening</strong>
+            Salesforce is built for 10,000-person orgs. Midsize teams spend more time configuring it than serving customers. The TCO premium is unjustifiable when Zendesk ships faster, costs less, and resolves more.
+          </div>
+        </div>
+      </div>
+
+      <!-- ServiceNow -->
+      <div class="competitor-card" data-type="itsm">
+        <div class="card-header">
+          <div class="card-name">ServiceNow</div>
+          <div class="card-type type-itsm">ITSM Enterprise</div>
+        </div>
+        <div class="card-body">
+          <ul class="weakness-list">
+            <li>$100/user/month + $60K+ implementation just to start</li>
+            <li>Designed for large enterprises, overwhelming for midsize</li>
+            <li>IT-only — no customer-facing or contact center module</li>
+            <li>Long time-to-value: months of setup and training</li>
+            <li>Low-code capabilities lag behind modern platforms</li>
+          </ul>
+          <div class="switch-reason">
+            <strong>The Opening</strong>
+            ServiceNow is the right tool for 50,000-employee organizations. For a 700-person company, it's a $60K implementation fee to manage IT tickets. Zendesk delivers ITSM-grade capabilities in a fraction of the time and cost.
+          </div>
+        </div>
+      </div>
+
+      <!-- Sierra AI -->
+      <div class="competitor-card" data-type="ai">
+        <div class="card-header">
+          <div class="card-name">Sierra AI</div>
+          <div class="card-type type-ai">AI-Native Agent</div>
+        </div>
+        <div class="card-body">
+          <ul class="weakness-list">
+            <li>Founded 2023 — limited enterprise track record</li>
+            <li>Customer-facing only — no IT/employee service use case</li>
+            <li>Custom pricing = opaque budgeting for mid-market</li>
+            <li>Requires deep integration work; no out-of-box workflows</li>
+            <li>No native ticketing, QA, analytics, or WFM backbone</li>
+          </ul>
+          <div class="switch-reason">
+            <strong>The Opening</strong>
+            Sierra builds impressive voice AI — but it's a single-purpose tool with no service management backbone. Midsize teams can't run their business on an AI agent alone. You need the full operating layer underneath.
+          </div>
+        </div>
+      </div>
+
+      <!-- Decagon -->
+      <div class="competitor-card" data-type="ai">
+        <div class="card-header">
+          <div class="card-name">Decagon</div>
+          <div class="card-type type-ai">AI-Native Agent</div>
+        </div>
+        <div class="card-body">
+          <ul class="weakness-list">
+            <li>$95K–$590K+ annual contracts — priced out of mid-market</li>
+            <li>Requires dedicated "Agent Engineers" to deploy and maintain</li>
+            <li>Weeks of setup — slow time-to-value</li>
+            <li>Customer-facing only; no internal IT support capability</li>
+            <li>Basic user roles and shallow audit logs (compliance risk)</li>
+            <li>Gaps in human-to-AI handoff and escalation routing</li>
+          </ul>
+          <div class="switch-reason">
+            <strong>The Opening</strong>
+            Decagon is impressive but enterprise-priced and engineer-heavy. A 1,000-person company shouldn't need to hire an "Agent Engineer" just to run support AI. Zendesk's Resolution Platform ships out of the box.
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <div id="tab-itsm" class="tab-content">
+    <div class="competitor-grid" id="itsm-grid"></div>
+  </div>
+  <div id="tab-cx" class="tab-content">
+    <div class="competitor-grid" id="cx-grid"></div>
+  </div>
+  <div id="tab-ai" class="tab-content">
+    <div class="competitor-grid" id="ai-grid"></div>
+  </div>
+</section>
+
+<!-- CAPABILITY COMPARISON TABLE -->
+<section>
+  <div class="section-label">Feature Comparison</div>
+  <h2>How the Stack Compares</h2>
+  <p class="section-desc">Key capabilities midsize companies need — and who actually delivers them.</p>
+
+  <div style="overflow-x: auto;">
+  <table class="comparison-table">
+    <thead>
+      <tr>
+        <th>Capability</th>
+        <th>Zendesk</th>
+        <th>Freshservice</th>
+        <th>Intercom</th>
+        <th>Salesforce</th>
+        <th>ServiceNow</th>
+        <th>Sierra AI</th>
+        <th>Decagon</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr class="highlight-row">
+        <td><strong>Unified IT + CS + Contact Center</strong></td>
+        <td><span class="check">✓</span></td>
+        <td><span class="cross">✗ IT only</span></td>
+        <td><span class="cross">✗ CS only</span></td>
+        <td><span class="partial">~ Add-ons</span></td>
+        <td><span class="cross">✗ IT only</span></td>
+        <td><span class="cross">✗ CS only</span></td>
+        <td><span class="cross">✗ CS only</span></td>
+      </tr>
+      <tr>
+        <td>AI resolves 80%+ of tickets autonomously</td>
+        <td><span class="check">✓</span></td>
+        <td><span class="partial">~ Limited</span></td>
+        <td><span class="partial">~ Unreliable</span></td>
+        <td><span class="partial">~ Complex setup</span></td>
+        <td><span class="partial">~ Enterprise only</span></td>
+        <td><span class="check">✓</span></td>
+        <td><span class="check">✓</span></td>
+      </tr>
+      <tr>
+        <td>Voice AI Agent (multilingual)</td>
+        <td><span class="check">✓ 80 languages</span></td>
+        <td><span class="cross">✗</span></td>
+        <td><span class="cross">✗</span></td>
+        <td><span class="partial">~ Add-on</span></td>
+        <td><span class="partial">~ Enterprise</span></td>
+        <td><span class="check">✓</span></td>
+        <td><span class="check">✓</span></td>
+      </tr>
+      <tr>
+        <td>Native QA + Workforce Management</td>
+        <td><span class="check">✓</span></td>
+        <td><span class="cross">✗</span></td>
+        <td><span class="cross">✗</span></td>
+        <td><span class="check">✓</span></td>
+        <td><span class="check">✓</span></td>
+        <td><span class="cross">✗</span></td>
+        <td><span class="cross">✗</span></td>
+      </tr>
+      <tr>
+        <td>Time to first value</td>
+        <td><span class="check">Days–weeks</span></td>
+        <td><span class="partial">Weeks</span></td>
+        <td><span class="partial">Days–weeks</span></td>
+        <td><span class="cross">Months–years</span></td>
+        <td><span class="cross">Months</span></td>
+        <td><span class="partial">Weeks</span></td>
+        <td><span class="cross">Weeks–months</span></td>
+      </tr>
+      <tr>
+        <td>Outcome-based pricing</td>
+        <td><span class="check">✓ $1.50/resolution</span></td>
+        <td><span class="cross">Per agent</span></td>
+        <td><span class="cross">Unpredictable</span></td>
+        <td><span class="cross">Activity-based</span></td>
+        <td><span class="cross">Per user</span></td>
+        <td><span class="partial">Custom</span></td>
+        <td><span class="partial">Custom $95K+</span></td>
+      </tr>
+      <tr>
+        <td>Mid-market fit (500–2K employees)</td>
+        <td><span class="check">✓ Built for it</span></td>
+        <td><span class="partial">~ Grows slowly</span></td>
+        <td><span class="partial">~ CS teams only</span></td>
+        <td><span class="cross">Overkill</span></td>
+        <td><span class="cross">Enterprise scale</span></td>
+        <td><span class="partial">~</span></td>
+        <td><span class="cross">Enterprise pricing</span></td>
+      </tr>
+      <tr>
+        <td>1,500+ native integrations</td>
+        <td><span class="check">✓</span></td>
+        <td><span class="partial">~ Limited</span></td>
+        <td><span class="cross">~450</span></td>
+        <td><span class="check">✓ Salesforce ecosystem</span></td>
+        <td><span class="check">✓</span></td>
+        <td><span class="cross">✗</span></td>
+        <td><span class="cross">✗</span></td>
+      </tr>
+    </tbody>
+  </table>
+  </div>
+</section>
+
+<!-- PLATFORM POSITIONING -->
+<section id="positioning">
+  <div class="section-label">Campaign Messaging</div>
+  <h2>Platform Positioning Message</h2>
+  <p class="section-desc">The core campaign message — built for AI-first resonance with midsize companies carrying fragmented service stacks.</p>
+
+  <div class="message-hero">
+    <div class="tagline">Every team. Every channel. <span>Every issue resolved.</span></div>
+    <p class="sub">Zendesk Resolution Platform is the only AI-first service platform built to unify your IT, contact center, and customer support — so you stop stitching together tools and start resolving what matters.</p>
+    <div class="proof-points">
+      <div class="proof-point">
+        <strong>80%+</strong>
+        <span>of tickets resolved by AI — automatically</span>
+      </div>
+      <div class="proof-point">
+        <strong>1 platform</strong>
+        <span>for IT, contact center &amp; customer support</span>
+      </div>
+      <div class="proof-point">
+        <strong>Days</strong>
+        <span>to first value, not months</span>
+      </div>
+      <div class="proof-point">
+        <strong>$1.50</strong>
+        <span>per resolution — pay for outcomes, not seats</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- NAME VARIANTS -->
+  <div class="section-label" style="margin-top: 16px;">Platform Name Options</div>
+  <h2 style="margin-bottom: 16px;">What Should We Call It?</h2>
+  <p class="section-desc">The current name "Zendesk Resolution Platform" is the official product name (launched Oct 2025). Here are alternatives worth testing.</p>
+
+  <div class="name-variants">
+    <div class="name-card recommended">
+      <div class="rec-badge">Official + Recommended</div>
+      <h3>Zendesk Resolution Platform</h3>
+      <p>Outcome-focused. "Resolution" is the most powerful word in service — it's what every buyer actually wants. Already launched officially at AI Summit 2025. Keep it.</p>
+    </div>
+    <div class="name-card">
+      <h3>Zendesk Service OS</h3>
+      <p>Appeals to IT leaders who think in operating systems. Signals that this is infrastructure, not just a help desk. Strong for IT and Contact Center audiences.</p>
+    </div>
+    <div class="name-card">
+      <h3>Zendesk Intelligence Suite</h3>
+      <p>Leans into the AI angle with "Intelligence." Familiar "Suite" language reduces friction for buyers used to legacy tools. Good for CS and Contact Center.</p>
+    </div>
+    <div class="name-card">
+      <h3>Zendesk Resolve</h3>
+      <p>Short, verb-forward, action-oriented. Works well in ad headlines and trial CTAs. Risky: may read as a single product, not a full platform.</p>
+    </div>
+  </div>
+</section>
+
+<!-- AUDIENCE MESSAGING -->
+<section id="audiences">
+  <div class="section-label">Audience Messaging</div>
+  <h2>Messages by Audience</h2>
+  <p class="section-desc">Each buyer has different pain points, metrics, and objections. Click a persona to see their tailored message.</p>
+
+  <div class="audience-tabs">
+    <button class="aud-tab active" onclick="showAudience('it')"><span class="icon">💻</span> IT Leader</button>
+    <button class="aud-tab" onclick="showAudience('cc')"><span class="icon">🎧</span> Contact Center Leader</button>
+    <button class="aud-tab" onclick="showAudience('cs')"><span class="icon">⭐</span> Customer Support Leader</button>
+  </div>
+
+  <!-- IT -->
+  <div id="aud-it" class="audience-panel active">
+    <div class="aud-header">
+      <div class="aud-icon it">💻</div>
+      <div>
+        <div class="aud-headline">Stop Managing Tools.<br>Start Resolving Tickets.</div>
+        <div class="aud-subhead">For IT Directors and VPs of IT at 500–2,000 person companies who are drowning in service desk overhead.</div>
+      </div>
+    </div>
+
+    <div class="aud-grid">
+      <div class="aud-box pain">
+        <h4>Their Pain Points</h4>
+        <ul class="bullet-list pain">
+          <li>ServiceNow costs $100+/user and took 6 months to deploy</li>
+          <li>FreshService hit a ceiling when the CS team needed access too</li>
+          <li>IT and HR and CS each use different systems; nobody has full context</li>
+          <li>AI promises from vendors haven't reduced ticket volume meaningfully</li>
+          <li>Every new request requires dev work or expensive admin hours</li>
+        </ul>
+      </div>
+      <div class="aud-box win">
+        <h4>What Zendesk Delivers</h4>
+        <ul class="bullet-list win">
+          <li>ITSM-grade service desk without enterprise complexity or cost</li>
+          <li>AI agents resolve Tier-1 IT requests autonomously — password resets, access provisioning, hardware requests</li>
+          <li>Low-code Action Builder: deploy new workflows in hours, not sprints</li>
+          <li>Single platform for IT and employee service — one contract, one admin</li>
+          <li>Resolution Learning Loop: AI improves automatically from every ticket</li>
+        </ul>
+      </div>
+      <div class="aud-box proof">
+        <h4>Key Proof Points for IT Leaders</h4>
+        <ul class="bullet-list proof">
+          <li>53% cheaper implementation vs Salesforce; significantly cheaper vs ServiceNow's $60K floor</li>
+          <li>80%+ of Tier-1 IT tickets resolved without a human touching them</li>
+          <li>71% lower admin costs — your team manages the system instead of being managed by it</li>
+          <li>Knowledge Builder creates help articles from past tickets automatically — your KB stays current</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="aud-cta">
+      <div>
+        <p>Ready to reduce your ticket backlog by 80%?</p>
+        <small>Free trial — no implementation fee, no enterprise contract required.</small>
+      </div>
+      <button class="cta-btn">Start Free Trial</button>
+    </div>
+  </div>
+
+  <!-- CONTACT CENTER -->
+  <div id="aud-cc" class="audience-panel">
+    <div class="aud-header">
+      <div class="aud-icon cc">🎧</div>
+      <div>
+        <div class="aud-headline">Your Agents Are Expensive.<br>Your AI Should Be Working.</div>
+        <div class="aud-subhead">For Contact Center Directors managing voice, digital, and blended teams who need to hit CSAT targets without growing headcount.</div>
+      </div>
+    </div>
+
+    <div class="aud-grid">
+      <div class="aud-box pain">
+        <h4>Their Pain Points</h4>
+        <ul class="bullet-list pain">
+          <li>Sierra AI or Decagon handles voice but lacks service management backbone</li>
+          <li>Intercom charges for "resolutions" that weren't actually resolved</li>
+          <li>No single view of the customer across voice, chat, email, and social</li>
+          <li>WFM and QA tools are separate subscriptions and data doesn't sync</li>
+          <li>Every channel escalation loses context — agents start over from scratch</li>
+        </ul>
+      </div>
+      <div class="aud-box win">
+        <h4>What Zendesk Delivers</h4>
+        <ul class="bullet-list win">
+          <li>Voice AI Agents handle inbound calls in 80 languages — no separate vendor</li>
+          <li>Omnichannel inbox: voice, chat, email, SMS, social — all in one place</li>
+          <li>Native QA and WFM built in — no third-party stitching</li>
+          <li>AI Copilot guides human agents with real-time suggested responses and context</li>
+          <li>Outcome-based pricing: you pay $1.50 per resolved interaction — not per seat or per message</li>
+        </ul>
+      </div>
+      <div class="aud-box proof">
+        <h4>Key Proof Points for Contact Center Leaders</h4>
+        <ul class="bullet-list proof">
+          <li>Voice AI Agents support video calling and complex multi-step calls — not just IVR deflection</li>
+          <li>HyperArc analytics engine provides real-time and predictive contact center insights</li>
+          <li>Resolution Learning Loop: AI improves its own resolution rate continuously — CSAT goes up, volume goes down</li>
+          <li>1,600+ integrations: connect your existing telephony, CRM, and ops stack without rebuilding from scratch</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="aud-cta">
+      <div>
+        <p>Turn your contact center into a resolution engine.</p>
+        <small>Start your free trial — see resolution rates in your first week.</small>
+      </div>
+      <button class="cta-btn">Start Free Trial</button>
+    </div>
+  </div>
+
+  <!-- CUSTOMER SUPPORT -->
+  <div id="aud-cs" class="audience-panel">
+    <div class="aud-header">
+      <div class="aud-icon cs">⭐</div>
+      <div>
+        <div class="aud-headline">Less Ticket Triage.<br>More Customers Who Actually Feel Helped.</div>
+        <div class="aud-subhead">For VP/Directors of Customer Support who are tired of chasing CSAT scores while managing too many tools, too many escalations, and not enough time.</div>
+      </div>
+    </div>
+
+    <div class="aud-grid">
+      <div class="aud-box pain">
+        <h4>Their Pain Points</h4>
+        <ul class="bullet-list pain">
+          <li>Intercom's Fin AI hallucinates answers — damaging trust with customers</li>
+          <li>Salesforce requires a dedicated admin and a 6-month implementation</li>
+          <li>Knowledge base is always out of date — agents give inconsistent answers</li>
+          <li>No visibility into what AI is actually resolving vs. handing off</li>
+          <li>Growing ticket volume with flat headcount = declining CSAT</li>
+        </ul>
+      </div>
+      <div class="aud-box win">
+        <h4>What Zendesk Delivers</h4>
+        <ul class="bullet-list win">
+          <li>AI agents that resolve, not just deflect — built on reliable LLMs with governance guardrails</li>
+          <li>Knowledge Builder: turns your old tickets into a living, accurate help center automatically</li>
+          <li>Admin Copilot: build new automation flows in plain English — no tickets to IT needed</li>
+          <li>Full analytics on AI vs. human resolution rates, CSAT, and escalation paths</li>
+          <li>Shared context with IT and contact center — so escalations don't lose the story</li>
+        </ul>
+      </div>
+      <div class="aud-box proof">
+        <h4>Key Proof Points for Customer Support Leaders</h4>
+        <ul class="bullet-list proof">
+          <li>80%+ autonomous resolution rate — agents focus on the 20% that actually needs empathy</li>
+          <li>1,600+ integrations — connects your CRM, ecommerce platform, billing system, and more out of the box</li>
+          <li>Outcome-based pricing aligns vendor incentives with yours: we get paid when your customers get resolved</li>
+          <li>AI governance tools give you full control over what AI can and can't do — zero hallucination risk in sensitive workflows</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="aud-cta">
+      <div>
+        <p>Let AI handle the backlog. Let your team build relationships.</p>
+        <small>Free trial — see your resolution rate improve from day one.</small>
+      </div>
+      <button class="cta-btn">Start Free Trial</button>
+    </div>
+  </div>
+</section>
+
+<!-- BATTLE CARDS -->
+<section id="battlecards">
+  <div class="section-label">Sales Enablement</div>
+  <h2>Battle Cards</h2>
+  <p class="section-desc">Talking points for every competitive conversation. Click any card to expand.</p>
+
+  <!-- FreshService -->
+  <div class="battle-card">
+    <div class="battle-header" onclick="toggleBattle(this)">
+      <div>
+        <div class="battle-title">vs. Freshservice</div>
+        <div class="battle-vs">IT service desk replacement — most common for IT leaders</div>
+      </div>
+      <div class="battle-chevron">▾</div>
+    </div>
+    <div class="battle-body">
+      <div class="battle-cols">
+        <div class="battle-col them">
+          <h5>Freshservice Weaknesses</h5>
+          <ul>
+            <li>IT-only platform — no path to unify CS or contact center</li>
+            <li>Knowledge base lacks depth and reporting</li>
+            <li>AI is a bolt-on, not native to the workflow</li>
+            <li>Limited automation for growing teams</li>
+            <li>No voice AI or contact center capability</li>
+          </ul>
+        </div>
+        <div class="battle-col us">
+          <h5>Zendesk Resolution Platform</h5>
+          <ul>
+            <li>One platform spans IT, CS, and contact center from day one</li>
+            <li>Knowledge Builder auto-generates articles from past tickets</li>
+            <li>AI is the core engine — not an add-on module</li>
+            <li>Low-code Action Builder scales with your team</li>
+            <li>Voice AI Agents in 80 languages, natively</li>
+          </ul>
+        </div>
+      </div>
+      <div class="battle-hook">
+        <strong>Use This Line</strong>
+        <p>"Freshservice was built for IT tickets. Zendesk was built to resolve every issue — across every team. When your company grows past IT-only, you'll outgrow Freshservice. With Zendesk, you never have to start over."</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Intercom -->
+  <div class="battle-card">
+    <div class="battle-header" onclick="toggleBattle(this)">
+      <div>
+        <div class="battle-title">vs. Intercom</div>
+        <div class="battle-vs">Chat-first CX displacement — most common for CS leaders</div>
+      </div>
+      <div class="battle-chevron">▾</div>
+    </div>
+    <div class="battle-body">
+      <div class="battle-cols">
+        <div class="battle-col them">
+          <h5>Intercom Weaknesses</h5>
+          <ul>
+            <li>Charges for "resolutions" even when issues go unresolved</li>
+            <li>Fin AI confirmed to "infer information that isn't true"</li>
+            <li>No native QA or workforce management</li>
+            <li>~450 integrations vs Zendesk's 1,600+</li>
+            <li>API caps sync to last 500 items only</li>
+            <li>Zero IT or employee service capability</li>
+          </ul>
+        </div>
+        <div class="battle-col us">
+          <h5>Zendesk Resolution Platform</h5>
+          <ul>
+            <li>Pay $1.50 only for genuinely resolved interactions</li>
+            <li>AI governed with guardrails — no hallucination risk</li>
+            <li>Native QA and WFM included in the platform</li>
+            <li>1,600+ integrations with full data access</li>
+            <li>Spans IT, CS, and contact center on one platform</li>
+          </ul>
+        </div>
+      </div>
+      <div class="battle-hook">
+        <strong>Use This Line</strong>
+        <p>"Intercom bills you for every 'resolved' conversation — even when the customer says the issue wasn't resolved. Zendesk charges $1.50 only when the issue is actually closed. Our pricing is designed around outcomes, not around gaming the definition of resolution."</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Salesforce -->
+  <div class="battle-card">
+    <div class="battle-header" onclick="toggleBattle(this)">
+      <div>
+        <div class="battle-title">vs. Salesforce Service Cloud</div>
+        <div class="battle-vs">Enterprise displacement — most common when prospect is already in SFDC CRM</div>
+      </div>
+      <div class="battle-chevron">▾</div>
+    </div>
+    <div class="battle-body">
+      <div class="battle-cols">
+        <div class="battle-col them">
+          <h5>Salesforce Weaknesses</h5>
+          <ul>
+            <li>42% higher total cost of ownership</li>
+            <li>71% higher admin costs — requires dedicated SFDC admins</li>
+            <li>Implementations take 6–18 months on average</li>
+            <li>WhatsApp, SMS, Chat are all add-on costs</li>
+            <li>AI pricing is activity-based — impossible to predict budget</li>
+          </ul>
+        </div>
+        <div class="battle-col us">
+          <h5>Zendesk Resolution Platform</h5>
+          <ul>
+            <li>42% lower TCO, 53% cheaper implementations</li>
+            <li>Admin Copilot makes your team self-sufficient</li>
+            <li>Deploy in days to weeks, not quarters</li>
+            <li>All channels included — no add-on tax</li>
+            <li>$1.50/resolution pricing — budget is tied to outcomes</li>
+          </ul>
+        </div>
+      </div>
+      <div class="battle-hook">
+        <strong>Use This Line</strong>
+        <p>"Salesforce is built for orgs with a full Salesforce admin team. If you have a 1,000-person company, you'll spend more time configuring Salesforce than serving customers. Zendesk delivers the same channel coverage and AI power in a fraction of the time and cost — with 53% cheaper implementation."</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ServiceNow -->
+  <div class="battle-card">
+    <div class="battle-header" onclick="toggleBattle(this)">
+      <div>
+        <div class="battle-title">vs. ServiceNow</div>
+        <div class="battle-vs">IT enterprise displacement — most common for IT leaders at 1,000–2,000 employee companies</div>
+      </div>
+      <div class="battle-chevron">▾</div>
+    </div>
+    <div class="battle-body">
+      <div class="battle-cols">
+        <div class="battle-col them">
+          <h5>ServiceNow Weaknesses</h5>
+          <ul>
+            <li>$100/user/month + $60K implementation minimum</li>
+            <li>Built for 50,000-person enterprises, not 1,000-person teams</li>
+            <li>IT-only: no customer or contact center capability</li>
+            <li>Months of implementation before any ticket gets resolved</li>
+            <li>Complex admin requirements — your IT team becomes a ServiceNow admin team</li>
+          </ul>
+        </div>
+        <div class="battle-col us">
+          <h5>Zendesk Resolution Platform</h5>
+          <ul>
+            <li>Fraction of the cost — no $60K implementation floor</li>
+            <li>Designed to scale from 500 to 5,000 employees</li>
+            <li>IT + CS + Contact Center on a single platform</li>
+            <li>Deploy in days; live AI agents in the same week</li>
+            <li>Low-code platform your IT team actually controls</li>
+          </ul>
+        </div>
+      </div>
+      <div class="battle-hook">
+        <strong>Use This Line</strong>
+        <p>"ServiceNow is the right answer for a 50,000-person org with a dedicated platform team. For a 1,000-person company, you'll spend $60K before a single ticket is resolved. Zendesk gives you enterprise-grade ITSM without the enterprise-grade price tag or implementation nightmare."</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Sierra AI -->
+  <div class="battle-card">
+    <div class="battle-header" onclick="toggleBattle(this)">
+      <div>
+        <div class="battle-title">vs. Sierra AI</div>
+        <div class="battle-vs">AI-native displacement — most common when prospect evaluated next-gen AI agents</div>
+      </div>
+      <div class="battle-chevron">▾</div>
+    </div>
+    <div class="battle-body">
+      <div class="battle-cols">
+        <div class="battle-col them">
+          <h5>Sierra AI Weaknesses</h5>
+          <ul>
+            <li>Founded 2023 — limited enterprise reference history</li>
+            <li>No IT or employee service capability</li>
+            <li>No native ticketing, QA, WFM, or analytics backbone</li>
+            <li>Custom pricing with no mid-market clarity</li>
+            <li>Requires deep integration build-out; not out-of-box</li>
+          </ul>
+        </div>
+        <div class="battle-col us">
+          <h5>Zendesk Resolution Platform</h5>
+          <ul>
+            <li>AI built on 20+ years of CX data and signal</li>
+            <li>Unified IT + CS + Contact Center on one platform</li>
+            <li>Full service management backbone included natively</li>
+            <li>$1.50/resolution — transparent, predictable mid-market pricing</li>
+            <li>Out-of-box workflows with 1,600+ integrations</li>
+          </ul>
+        </div>
+      </div>
+      <div class="battle-hook">
+        <strong>Use This Line</strong>
+        <p>"Sierra builds impressive AI agents. But an AI agent without a service management backbone is like a great employee with no system to track their work. Zendesk gives you the AI agent AND the operating layer underneath — ticketing, QA, analytics, WFM — all in one platform your team can run themselves."</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Decagon -->
+  <div class="battle-card">
+    <div class="battle-header" onclick="toggleBattle(this)">
+      <div>
+        <div class="battle-title">vs. Decagon</div>
+        <div class="battle-vs">AI-native displacement — most common for CS leaders evaluating specialized AI agents</div>
+      </div>
+      <div class="battle-chevron">▾</div>
+    </div>
+    <div class="battle-body">
+      <div class="battle-cols">
+        <div class="battle-col them">
+          <h5>Decagon Weaknesses</h5>
+          <ul>
+            <li>$95K–$590K+ annually — enterprise pricing only</li>
+            <li>Requires "Agent Engineers" to deploy and maintain</li>
+            <li>Weeks of setup just to go live</li>
+            <li>Customer-facing only — no IT or internal use case</li>
+            <li>Basic user roles; shallow audit logs for compliance</li>
+            <li>Escalation routing and handoffs are fragile</li>
+          </ul>
+        </div>
+        <div class="battle-col us">
+          <h5>Zendesk Resolution Platform</h5>
+          <ul>
+            <li>$1.50/resolution — accessible for 500-person companies</li>
+            <li>Deploy AI agents without engineers — Admin Copilot does the work</li>
+            <li>Live in days with out-of-box workflows</li>
+            <li>IT + CS + Contact Center — one platform, one team</li>
+            <li>Enterprise-grade access controls and audit logs built in</li>
+          </ul>
+        </div>
+      </div>
+      <div class="battle-hook">
+        <strong>Use This Line</strong>
+        <p>"Decagon requires you to hire an 'Agent Engineer' to run a customer support AI. Zendesk's Admin Copilot means your support team builds and maintains their own AI — in plain language, in hours. No special engineering hire required. And you won't need a $95K minimum contract to get started."</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <p><strong style="color: white;">Zendesk Resolution Platform</strong> — Market Positioning Research Report<br>
+  Prepared March 2026 &bull; Target: 500–2,000 employee companies &bull; Lead message: AI-first resolution<br>
+  CTA: Start Free Trial &bull; Audiences: IT Leader, Contact Center Leader, Customer Support Leader<br><br>
+  <em>Research sources: Zendesk newsroom, G2, Capterra, TechCrunch, VentureBeat, eesel.ai, kustomer.com, clearfeed.ai, cognigy.com, teneo.ai, and analyst reports.</em>
+  </p>
+</footer>
+
+<script>
+  // Tab filtering for competitor cards
+  function showTab(btn, tabName) {
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    document.querySelectorAll('.tab-content').forEach(t => t.classList.remove('active'));
+    document.getElementById('tab-' + tabName).classList.add('active');
+
+    if (tabName !== 'all') {
+      const grid = document.getElementById(tabName + '-grid');
+      grid.innerHTML = '';
+      document.querySelectorAll(`.competitor-card[data-type="${tabName}"]`).forEach(card => {
+        grid.appendChild(card.cloneNode(true));
+      });
+    }
+  }
+
+  // Audience panel switching
+  function showAudience(id) {
+    document.querySelectorAll('.aud-tab').forEach(t => t.classList.remove('active'));
+    document.querySelectorAll('.audience-panel').forEach(p => p.classList.remove('active'));
+
+    const tabs = document.querySelectorAll('.aud-tab');
+    const ids = ['it', 'cc', 'cs'];
+    tabs[ids.indexOf(id)].classList.add('active');
+    document.getElementById('aud-' + id).classList.add('active');
+  }
+
+  // Battle card accordion
+  function toggleBattle(header) {
+    const body = header.nextElementSibling;
+    const chevron = header.querySelector('.battle-chevron');
+    const isOpen = body.classList.contains('open');
+
+    document.querySelectorAll('.battle-body').forEach(b => b.classList.remove('open'));
+    document.querySelectorAll('.battle-header').forEach(h => {
+      h.classList.remove('open');
+      h.querySelector('.battle-chevron').classList.remove('open');
+    });
+
+    if (!isOpen) {
+      body.classList.add('open');
+      header.classList.add('open');
+      chevron.classList.add('open');
+    }
+  }
+
+  // Smooth scroll for nav links
+  document.querySelectorAll('a[href^="#"]').forEach(a => {
+    a.addEventListener('click', function(e) {
+      e.preventDefault();
+      const target = document.querySelector(this.getAttribute('href'));
+      if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
+  });
+</script>
+
+</body>
+</html>
